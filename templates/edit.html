@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h3 class="card-title mb-0">
+                    <i class="fas fa-edit"></i> Editar Registro - ID: <span class="badge bg-primary">{{ persona.id }}</span>
+                </h3>
+            </div>
+            <div class="card-body">
+                <form action="/update" method="post" novalidate>
+                    <input type="hidden" name="id" value="{{ persona.id }}">
+                    
+                    <div class="alert alert-light" role="alert">
+                        <i class="fas fa-info-circle"></i> Modifica los datos que desees actualizar
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="nombre" class="form-label">
+                            <i class="fas fa-user"></i> Nombre Completo
+                        </label>
+                        <input type="text" class="form-control form-control-lg" id="nombre" name="nombre" 
+                               value="{{ persona.nombre }}" placeholder="Nombre de la persona" required>
+                        <small class="form-text text-muted">Campo obligatorio</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="telefono" class="form-label">
+                            <i class="fas fa-phone"></i> Teléfono
+                        </label>
+                        <input type="tel" class="form-control form-control-lg" id="telefono" name="telefono" 
+                               value="{{ persona.telefono }}" placeholder="Teléfono de la persona" required>
+                        <small class="form-text text-muted">Número de contacto actualizado</small>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="fecha_nac" class="form-label">
+                            <i class="fas fa-calendar-alt"></i> Fecha de Nacimiento
+                        </label>
+                        <input type="date" class="form-control form-control-lg" id="fecha_nac" name="fecha_nac" 
+                               value="{{ persona.fecha_nac }}" placeholder="Fecha de nacimiento" required>
+                        <small class="form-text text-muted">Seleccione la fecha de nacimiento</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/" class="btn btn-lg btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-lg btn-warning">
+                            <i class="fas fa-sync-alt"></i> Actualizar Registro
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
